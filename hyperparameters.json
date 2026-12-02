@@ -1,0 +1,99 @@
+{
+ "seed": 42,
+ "env": "dm_control/cheetah-run",
+ "obs": "64x64 RGB, 4 stacked frames (12 channels)",
+ "n_envs": 8,
+ "common_total_steps": 6500000,
+ "rl_steps": {
+  "PPO": 6500000,
+  "AUG+RL": 6500000,
+  "AUTO+RL": 6420000,
+  "AUTO+RL+AUG": 6420000,
+  "CURL+RL": 6420000,
+  "AUG+CURL+RL": 6420000
+ },
+ "pretraining_frames": {
+  "PPO": 0,
+  "AUG+RL": 0,
+  "AUTO+RL": 80000,
+  "AUTO+RL+AUG": 80000,
+  "CURL+RL": 80000,
+  "AUG+CURL+RL": 80000
+ },
+ "warmup_steps_encoder_frozen": {
+  "AUTO+RL": 2953200,
+  "AUTO+RL+AUG": 2953200,
+  "CURL+RL": 2953200,
+  "AUG+CURL+RL": 2953200
+ },
+ "finetune_lr_after_unfreeze": {
+  "AUTO+RL": 5e-06,
+  "AUTO+RL+AUG": 5e-06,
+  "CURL+RL": 5e-06,
+  "AUG+CURL+RL": 5e-06
+ },
+ "ppo_cnn_policy_for_PPO_and_AUG_RL": {
+  "learning_rate": 0.0003,
+  "n_steps": 1024,
+  "batch_size": 256,
+  "n_epochs": 15,
+  "gamma": 0.99,
+  "gae_lambda": 0.97,
+  "ent_coef": 0.005,
+  "clip_range": 0.2,
+  "max_grad_norm": 0.5,
+  "vf_coef": 0.5,
+  "seed": 42,
+  "verbose": 0
+ },
+ "ppo_mlp_policy_for_AUTO_and_CURL_methods": {
+  "learning_rate": 0.00015,
+  "n_steps": 3072,
+  "batch_size": 256,
+  "n_epochs": 20,
+  "gamma": 0.99,
+  "gae_lambda": 0.98,
+  "ent_coef": 0.002,
+  "clip_range": 0.15,
+  "max_grad_norm": 0.3,
+  "vf_coef": 0.7,
+  "seed": 42,
+  "verbose": 0
+ },
+ "rollout_length_per_update": {
+  "PPO/AUG+RL": 8192,
+  "AUTO/CURL methods": 24576
+ },
+ "encoder": "Conv(12,32,8,s4)-Conv(32,64,4,s2)-Conv(64,128,3)-Conv(128,128,3)-FC512-LayerNorm-FC256",
+ "ssl_policy_features": "frozen/fine-tuned pretrained encoder (256) + live CNN branch (128); MLP [512,256]",
+ "pretraining_data": "frames collected with a UNIFORM-RANDOM policy on the clean env",
+ "pretraining_epoch_definition": "one 'epoch' = ONE mini-batch gradient step (AE batch 256, CURL batch 512)",
+ "pretraining_epochs": {
+  "AE": 350,
+  "CURL": 800
+ },
+ "ae_noise_level": 0.05,
+ "curl_temperature": 0.03,
+ "curl_tau": 0.997,
+ "curl_projection_dim": 256,
+ "augmentation": {
+  "AUG_factor": "random shift +-4 px (aug_heavy) applied to RL observations ONLY",
+  "PPO": "no augmentation",
+  "AUG_RL": "AUG factor in RL",
+  "AUTO_RL": "denoising AE pretraining, clean RL",
+  "AUTO_RL_AUG": "same as AUTO+RL + AUG factor in RL",
+  "CURL_RL": "CURL pretraining (its own positive-pair views: shift + brightness 0.025), clean RL",
+  "AUG_CURL_RL": "same CURL pretraining as CURL+RL + AUG factor in RL"
+ },
+ "evaluation": {
+  "episodes": 10,
+  "deterministic": true,
+  "seed_base": 100000,
+  "at_total_steps": [
+   1000000,
+   2500000,
+   4000000,
+   6500000
+  ]
+ }
+}
