@@ -1,0 +1,58 @@
+
+============================================================================================
+  Cheetah-Run | seed 42 | TRAINING-episode statistics (diagnostic only)
+============================================================================================
+  Method               Best   Last10%    Last50   TotalMean    ≥700%   ConvRew   ConvEp   TotalEps
+  ------------------------------------------------------------------------------------------
+  PPO                +224.8     +27.9     +34.3       +72.8     0.0%       N/A      N/A       6488
+  AUG+RL             +106.1     +14.9     +12.2       +28.4     0.0%       N/A      N/A       6488
+  AUTO+RL            +648.3    +406.5    +336.6      +320.4     0.0%    +586.4     4785       6432
+  AUTO+RL+AUG        +117.4     +50.0     +48.7       +57.1     0.0%       N/A      N/A       6416
+  CURL+RL            +539.4    +356.3    +336.3      +243.8     0.0%       N/A      N/A       6424
+  AUG+CURL+RL        +134.2     +60.5     +54.8       +55.5     0.0%       N/A      N/A       6424
+============================================================================================
+  Missing: cheetah_vscoderesult/seed_123/rewards_PPO.json
+  Missing: cheetah_vscoderesult/seed_123/rewards_AUG_RL.json
+  Missing: cheetah_vscoderesult/seed_123/rewards_AUTO_RL.json
+  Missing: cheetah_vscoderesult/seed_123/rewards_AUTO_RL_AUG.json
+  Missing: cheetah_vscoderesult/seed_123/rewards_CURL_RL.json
+  Missing: cheetah_vscoderesult/seed_123/rewards_AUG_CURL_RL.json
+
+============================================================================================
+  Cheetah-Run | seed 2024 | TRAINING-episode statistics (diagnostic only)
+============================================================================================
+  Method               Best   Last10%    Last50   TotalMean    ≥700%   ConvRew   ConvEp   TotalEps
+  ------------------------------------------------------------------------------------------
+  PPO                +215.0     +18.7     +13.5       +51.0     0.0%       N/A      N/A       6496
+  AUG+RL             +121.4     +24.3     +20.4       +42.8     0.0%       N/A      N/A       6488
+  AUTO+RL            +609.7    +468.6    +461.6      +339.2     0.0%    +508.1     4521       6432
+  AUTO+RL+AUG        +131.8     +40.6     +40.2       +47.3     0.0%       N/A      N/A       6424
+  CURL+RL            +622.7    +404.4    +334.7      +298.2     0.0%    +565.2     5169       6424
+  AUG+CURL+RL        +116.0     +12.9     +18.4       +43.9     0.0%       N/A      N/A       6424
+============================================================================================
+
+============================================================================================
+  DETERMINISTIC EVALUATION at the common budget — mean ± std ACROSS SEEDS
+============================================================================================
+  Method           n_seeds  seeds                 final eval return     last-50 TRAIN (diag.)
+  PPO                    1  [42]                      38.4 ±    n/a             34.3 ±    n/a   unfinished (not used): [2024]
+  AUG+RL                 1  [2024]                     2.1 ±    n/a             20.4 ±    n/a   unfinished (not used): [42]
+  AUTO+RL                0  (no finished run)   unfinished seeds: [42, 2024]
+  AUTO+RL+AUG            0  (no finished run)   unfinished seeds: [42, 2024]
+  CURL+RL                2  [42, 2024]               349.5 ±    4.6            335.5 ±    1.1
+  AUG+CURL+RL            1  [2024]                    27.8 ±    n/a             18.4 ±    n/a   unfinished (not used): [42]
+  std = sample std over seeds (ddof=1). No significance test is performed; with 3 seeds treat differences with caution.
+
+============================================================================================
+  DETERMINISTIC EVALUATION at MATCHED total environment steps (pretraining frames included)
+============================================================================================
+  Method                              1.00M                    2.50M                    4.00M                    6.50M
+  PPO                  132.5 ±   16.8 (n=2)      51.5 ±   21.6 (n=2)      68.1 ±    n/a (n=1)      38.4 ±    n/a (n=1)
+  AUG+RL                40.3 ±    5.0 (n=2)      21.4 ±   16.2 (n=2)      28.9 ±   21.8 (n=2)       2.1 ±    n/a (n=1)
+  AUTO+RL              227.9 ±    1.3 (n=2)     380.3 ±   13.2 (n=2)     515.5 ±   16.4 (n=2)                        —
+  AUTO+RL+AUG           82.0 ±   25.7 (n=2)      11.8 ±    6.3 (n=2)       9.2 ±    n/a (n=1)                        —
+  CURL+RL              176.1 ±   12.8 (n=2)     276.1 ±   11.1 (n=2)     340.3 ±   78.2 (n=2)     349.5 ±    4.6 (n=2)
+  AUG+CURL+RL           79.3 ±   15.0 (n=2)      66.3 ±   42.5 (n=2)      21.3 ±   11.4 (n=2)      27.8 ±    n/a (n=1)
+
+  saved cheetah_vscoderesult/across_seed_matched_steps.csv
+
